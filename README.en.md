@@ -240,6 +240,24 @@ OBMM's ownership mechanism and cross-node memory sharing capabilities provide th
 - **[Documentation Directory](doc/README.md)** - Documentation organization structure description
 - **[Release Notes](RELEASE-NOTES.md)** - Version release information
 
+## 🧭 VS Code go-to-definition (Ctrl+click)
+
+The OBMM userspace library includes the kernel UAPI header `<ub/obmm.h>`, so VS Code will not jump to definitions until IntelliSense is configured. The `obmm.ko` sources live in the kernel tree at `drivers/ub/obmm/`; open that repository and use its IntelliSense config for kernel-side jumps.
+
+1. **File → Open Folder** on the **OBMM repository root** (the directory that contains `src/` and `README.md`).
+2. Install the [C/C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension (`ms-vscode.cpptools`). Do not enable Clangd at the same time; the two language servers fight over Go to Definition.
+3. Pick `linux-aarch64` or `linux-x64` in the status bar, then `Ctrl+Shift+P` → `Developer: Reload Window`.
+4. If Ctrl+click adds extra cursors instead of jumping, set `editor.multiCursorModifier` to `alt` (already set in `.vscode/settings.json`).
+5. Place a matching kernel source tree next to this repo as `open-Euler-Kernel-SP4/`, or set `KERNEL_SRC` to that tree, so `<ub/obmm.h>` can resolve.
+6. Optional, for more accurate jumps, generate a compilation database:
+
+```bash
+chmod +x scripts/setup-vscode-intellisense.sh
+./scripts/setup-vscode-intellisense.sh
+```
+
+Then `Ctrl+Shift+P` → `C/C++: Reset IntelliSense Database`. The committed `.vscode` include paths still allow in-tree jumps if cmake fails due to missing packages.
+
 ## 🤝 Community Support
 
 - Issue Reporting: [Gitee Issues](https://gitee.com/openeuler/obmm/issues)

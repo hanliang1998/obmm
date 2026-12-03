@@ -1,0 +1,59 @@
+{
+    "version": 4,
+    "configurations": [
+        {
+            "name": "linux-aarch64",
+            "compilerPath": "/usr/bin/gcc",
+            "cStandard": "gnu11",
+            "intelliSenseMode": "linux-gcc-arm64",
+            "compileCommands": "${workspaceFolder}/compile_commands.json",
+            "defines": [
+                "_GNU_SOURCE"
+            ],
+            "includePath": [
+                "${workspaceFolder}/src/libobmm",
+                "${workspaceFolder}/src/libobmm-accel",
+                "${env:KERNEL_SRC}/include/uapi",
+                "${env:KERNEL_SRC}/usr/include",
+                "${workspaceFolder}/../open-Euler-Kernel-SP4/include/uapi",
+                "${workspaceFolder}/../open-Euler-Kernel-SP4/usr/include",
+                "/usr/include"
+            ],
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/src",
+                    "${env:KERNEL_SRC}/include/uapi",
+                    "${workspaceFolder}/../open-Euler-Kernel-SP4/include/uapi"
+                ],
+                "limitSymbolsToIncludedHeaders": false
+            }
+        },
+        {
+            "name": "linux-x64",
+            "compilerPath": "/usr/bin/gcc",
+            "cStandard": "gnu11",
+            "intelliSenseMode": "linux-gcc-x64",
+            "compileCommands": "${workspaceFolder}/compile_commands.json",
+            "defines": [
+                "_GNU_SOURCE"
+            ],
+            "includePath": [
+                "${workspaceFolder}/src/libobmm",
+                "${workspaceFolder}/src/libobmm-accel",
+                "${env:KERNEL_SRC}/include/uapi",
+                "${env:KERNEL_SRC}/usr/include",
+                "${workspaceFolder}/../open-Euler-Kernel-SP4/include/uapi",
+                "${workspaceFolder}/../open-Euler-Kernel-SP4/usr/include",
+                "/usr/include"
+            ],
+            "browse": {
+                "path": [
+                    "${workspaceFolder}/src",
+                    "${env:KERNEL_SRC}/include/uapi",
+                    "${workspaceFolder}/../open-Euler-Kernel-SP4/include/uapi"
+                ],
+                "limitSymbolsToIncludedHeaders": false
+            }
+        }
+    ]
+}

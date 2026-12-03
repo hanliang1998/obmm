@@ -240,6 +240,24 @@ OBMM 的所有权机制和跨节点内存共享能力为未来更多创新应用
 - **[文档目录说明](doc/README.md)** - 文档组织结构说明
 - **[发布说明](RELEASE-NOTES.md)** - 版本发布信息
 
+## 🧭 VSCode 代码跳转（Ctrl+单击）
+
+OBMM 用户态库依赖内核 UAPI 头文件 `<ub/obmm.h>`，VSCode 默认找不到定义，Ctrl+单击不会跳转。内核模块 `obmm.ko` 的源码在内核树 `drivers/ub/obmm/`，请在内核仓库里打开并使用那边的 IntelliSense 配置。
+
+1. 用「打开文件夹」打开 **OBMM 仓库根目录**（包含 `src/`、`README.md` 的那一层）。
+2. 安装扩展 [C/C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)（`ms-vscode.cpptools`）。不要同时启用 Clangd，两个语言服务会抢「转到定义」。
+3. 状态栏选择配置 `linux-aarch64` 或 `linux-x64`，然后 `Ctrl+Shift+P` → `Developer: Reload Window`。
+4. 如果 Ctrl+单击变成了多光标，把 `editor.multiCursorModifier` 设为 `alt`（仓库 `.vscode/settings.json` 已设置）。
+5. 将匹配的内核源码树放到本仓库的同级目录 `open-Euler-Kernel-SP4/`，或设置 `KERNEL_SRC` 指向该内核树，以便跳转到 `<ub/obmm.h>`。
+6. 更准确的跳转（可选）需要生成编译数据库：
+
+```bash
+chmod +x scripts/setup-vscode-intellisense.sh
+./scripts/setup-vscode-intellisense.sh
+```
+
+然后 `Ctrl+Shift+P` → `C/C++: Reset IntelliSense Database`。仓库已提交 `.vscode` 配置，即使 cmake 因缺依赖失败，工程内部符号也可以跳转。
+
 ## 🤝 社区支持
 
 - 问题报告: [Gitee Issues](https://gitee.com/openeuler/obmm/issues)
