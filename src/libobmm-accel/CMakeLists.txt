@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.10)
 
+# Generate compile_commands.json for VS Code / clangd (Ctrl+click, hover).
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 project(OBMM_ACCEL_SO C ASM)
 
 # pthread_create/join/once: on glibc < 2.34 these live in libpthread,
